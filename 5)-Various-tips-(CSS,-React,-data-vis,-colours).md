@@ -59,3 +59,56 @@ In the InfoBase, data viz mostly means D3.js. D3's got everything and the kitche
     * [read this]( https://bost.ocks.org/mike/nest/ )
 * Accessibility 
   *  Often, you want some elements of the graph to have mouse-events such as hoverLabels. In bar charts and lines, for instance, hovering over a bar or dot on the line will create a popover element displaying what number you're looking at. In order to make this accessible, we appended some dummy divs that we appended to the document in the same order as the <rect> (bars in the bar chart) and <circle> (dots over lines). By setting the html attribute tabindex=0 on each of these dummy divs, we allow the user to tab over them. Then, we bind some data to these dummy divs so that when they get clicked, we have all the information we need to position a popover with the correct number. 
+
+# Colours
+
+As of May 2019, all pages on InfoBase should use standard colours unless absolutely necessary. Use the variables defined below rather than manually inputting hex codes or rgb colours. Some of these colours are canada.ca design requirements and can't be easily changed.
+
+There is a document (ai/pdf) called infobase_colours.ai in the creative cloud shared folder under InfoBase. It summarizes a lot of what's written here and allows you to see the colours.
+
+## Standard colours
+
+Main UI colours are defined in `core/colour_defs.js` and `common_css/_common_variables.scss` for javascript and css access respectively. These will need to be kept manually in sync unless we figure out some way of getting around it.
+
+Colours are injected into window globals as (e.g.) `window.infobase_color_constants.primaryColor`.
+
+Main colours are:
+
+* primaryColor (canada.ca dark navy)
+* secondaryColor (a bright blue)
+* tertiaryColor (grey)
+* highlightColor (red)
+
+In some cases, a lightened or decreased opacity transformed version of one of these colours is used for some elements, but in general it is better to match elements that already exist rather than generating a new variant.
+
+## Text
+
+Dark text is `textColor` (#333).
+Light text (on dark backgrounds) is `textLightColor` (#f0f8ff)
+
+Adherence to the canada.ca link colour requirements is patchy, but lots of our links are styled to look like buttons and vice versa.
+
+Light text has sufficient contrast against `primaryColor` and `secondaryColor`.
+Do not use light or dark text on top of `tertiaryColor`, it doesn't have sufficient contrast with either.
+
+If you want to double check, you can input foreground and background colours on the [WebAIM Color Contrast Checker](https://webaim.org/resources/contrastchecker/).
+
+## Colour schemes (for graphs)
+
+Colour schemes include 3 variants of a categorical colour scheme, as well as sequential colour schemes for numeric values encoded with colour.
+
+### Categorical
+
+The main colour scheme is used when there aren't text labels on top of chart elements. It's named `newIBCategoryColors`, but is also available as a d3 colour scale via a global `infobase_colors()`
+
+There is an additional "smart" colour scheme (`infobase_colors_smart()`) that takes in a label and checks whether it matches one of several "Not applicable" labels. If it does, it outputs grey, and otherwise outputs the standard colour scheme colour for that label.
+
+For graphs where there will be text or labels printed on top of coloured elements, there is `newIBLightCategoryColors` (for dark text) and `newIBDarkCategoryColors` (for light text). The dark scheme replaces the gold/brown with pink, so it doesn't quite match the rest of the colour schemes.
+
+### Sequential
+
+There are four sequential colour schemes: `sequentialBlues`, `sequentialReds`, `sequentialGreens`, and `sequentialPurples`. These are used when the colour itself represents a numerical value such as spending, rather than a category.
+
+Dark text only has sufficient contrast on the lightest 3 colours of these schemes.
+
+Don't use reds and greens together. It won't be distinguishable for people with colour blindness. Use blues and reds if you want red to represent negative values. Bonus, the blues will match the rest of the Infobase!
