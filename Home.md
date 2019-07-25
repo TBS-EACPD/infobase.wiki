@@ -1,4 +1,4 @@
-(le Français suit)
+*(le Français suit)*
 
 See README.md for basic InfoBase development knowledge (prerequisites, running builds, testing, etc.)
 
