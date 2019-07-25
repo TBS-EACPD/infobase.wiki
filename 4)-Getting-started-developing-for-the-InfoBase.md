@@ -21,17 +21,15 @@
 
 ## Production deployment
 
-*Probably out of date as of Summer 2019*
-
 Pre-requisites: Everything needed to develop the InfoBase **and** the LastPass CLI. Also access to the relevant LastPass account.
 
 Deploying to prod:
 * Make sure you're on a fully merged, up-to-date, and deployment-ready version of master
-* In project root, run `sh deploy_build_scripts/prod_deploy_script.sh`, input the LastPass password when prompted (will require multiple inputs, that's not a bug)
-  * If a deploy is made in error, or is somehow broken, you can roll back to the previous deploy by running `sh deploy_build_scripts/prod_rollback_script.sh`. The only version available for rollback is the version that was live prior to the most recent deploy; running the roll back script multiple times will do nothing to save you if the previous version is also bad!
+* In project root, run `npm run prod_deploy`, input the LastPass password when prompted
+  * If a deploy is made in error, or is somehow broken, you can roll back to the previous deploy by running `npm run prod_rollback`. The only version available for rollback is the version that was live prior to the most recent deploy. Running the rollback script a second time will put what you just rolled back **back** in to production!
 
 Other notes:
-* Deploy life-cycle
+* Client deploy life-cycle
   * There are three directories on our production google bucket: one for staging, one for prod, and one for the rollback version. The deploy script follows these steps:
     1) run a prod build locally, push these files (relatively slowly) to the bucket's staging dir
     2) within the bucket, copy the current prod dir over the rollback dir
@@ -41,4 +39,4 @@ Other notes:
   * The app needs to make cross domain requests. This must be allowed on both ends
     * client: `fetch` api with `{ mode: "cors" }` 
     * server: setting cors on the bucket [exactly as in this SO answer](https://stackoverflow.com/questions/43109327/cors-setting-on-google-cloud-bucket)
-  * The cors config is in a json file in the deploy_build_scripts/ dir, but it doesn't need to be reapplied unless we switch to a fresh google bucket or when the cors config gets edited
+  * The cors config is in a json file is close enough to secret that we keep it in LastPass. Edits can be made there, and they can be reapplied with `client/deploy_scripts/set_bucket_cors.sh`
