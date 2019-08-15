@@ -112,3 +112,6 @@ There are four sequential colour schemes: `sequentialBlues`, `sequentialReds`, `
 Dark text only has sufficient contrast on the lightest 3 colours of these schemes.
 
 Don't use reds and greens together. It won't be distinguishable for people with colour blindness. Use blues and reds if you want red to represent negative values. Bonus, the blues will match the rest of the Infobase!
+
+## Breakpoints
+  For media queries and other CSS breakpoints, use the standard breakpoints in `src/common_css/common_variables.scss` and `src/core/breakpoint_def.js`. Whenever possible, prefer logic based on min-width, as the grid system transitions at min-width, and logic based on max-width will result in a 1px range of transitional style combinations exactly at each breakpoint.
