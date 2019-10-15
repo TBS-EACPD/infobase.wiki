@@ -126,9 +126,11 @@ The basic workflow for making contributions:
 
 ### Branch naming
 
-Pick names that are short and descriptive. "budget_est_sunburst" instead of "new_graph_2" or "kate_new_graph". Pick something that's easy to type, you'll be doing it a lot.
+Pick names that are short and descriptive. "budget_est_sunburst" instead of "new_graph_2" or "kate_new_graph". Pick something that's easy to type, you'll be doing it a lot. Keep it URL safe, as CI will create a dev link containing the branch name in its path.
 
 Some organizations use slashes or parentheses with prefixes denoting the contributor or the category, e.g. "feat/improve-legends". We don't organize our branches that way, and slashes will screw up the dev links, so don't use them.
+
+If you're working on a branch that shouldn't be public for one reason or another, start the branch name with double underscores (`__`). A pre-push git hook will prevent you from pushing a `__*`branch to the public repo and CI won't create a dev link for it.
    
 ### Branch scope
 
