@@ -16,12 +16,12 @@
     * get your Mac's IP address (Wifi on menu-bar -> Open network preferences -> should find address displayed in top half of screen)
     * connect your windows laptop/mobile device to the same network as your Mac
     * visit `http://<Mac's IP>:8080/build/InfoBase/index-eng.html#start` from your target device
-  * Alternatively, if the branch you aim to test has been whitelisted in our CI scripts, then you can visit and share a dev link at `https://dev.ea-ad.ca/<branch name>/index-eng.html#start`. As long as all tests are passing, these dev links are updated whenever you push to their corresponding remote branches! ... it is important that the branch name be URL safe/valid 
+  * Alternatively, if you've pushed your branch and given CI time to run, then you can visit and share a dev link at `https://dev.ea-ad.ca/<branch name>/index-eng.html`. As long as all tests are passing, these dev links are updated whenever you push to their corresponding remote branches! ... it is important that the branch name be URL safe/valid 
   * Regularly test in IE and mobile to make sure you're not using unsupported technology and that your CSS displays as expected cross-platform! If you're using a piece of web technology you haven't used before, check its MDN page's support grid, or look it up on [caniuse.com](https://caniuse.com/) (support in IE 11 and all modern browsers is sufficient)
 
 ## Production deployment
 
-Pre-requisites: Everything needed to develop the InfoBase **and** the LastPass CLI. Also access to the relevant LastPass account.
+Pre-requisites: Install everything needed to develop the InfoBase **plus** the LastPass CLI. You also need access to the relevant LastPass account.
 
 Deploying to prod:
 * Make sure you're on a fully merged, up-to-date, and deployment-ready version of master
@@ -39,4 +39,4 @@ Other notes:
   * The app needs to make cross domain requests. This must be allowed on both ends
     * client: `fetch` api with `{ mode: "cors" }` 
     * server: setting cors on the bucket [exactly as in this SO answer](https://stackoverflow.com/questions/43109327/cors-setting-on-google-cloud-bucket)
-  * The cors config is in a json file is close enough to secret that we keep it in LastPass. Edits can be made there, and they can be reapplied with `client/deploy_scripts/set_bucket_cors.sh`
+  * The cors config is in a json file and is close enough to secret that we keep it in LastPass. Edits can be made there, and they can be reapplied with `client/deploy_scripts/set_bucket_cors.sh`
