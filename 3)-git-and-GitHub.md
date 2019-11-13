@@ -99,6 +99,8 @@ The best way to learn more about git is Google. Stack Overflow is full of answer
 
 We use github to host our repositories. You're here right now!
 
+You can authenticate more seamlessly using an SSH key or a GitHub [Personal Access Token](https://github.com/settings/tokens)
+
 Pull requests on github allow us to organize contributions and protect our master branch.
 
 **Rule one of InfoBase, don't make commits on the master branch.** <sub>Unless you need to. For reasons.</sub> 
