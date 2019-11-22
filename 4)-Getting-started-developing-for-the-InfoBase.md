@@ -8,7 +8,7 @@
   * One running the backend (from `InfoBase/server` run `npm run populate_db` and then `npm run start` which will keep running the background)
   * One for a build script (running on watch, but regularly checked for linter warnings and webpack errors)
   * One for active use with git, npm, grep, etc. 
-    * **OR** just install tmux and run `sh dev_script/infobase_tmux_init.sh`, it starts everything up for you
+    * **OR** just install tmux and run `sh scripts/dev_scripts/infobase_tmux_init.sh`, it starts everything up for you
 * Use Chrome for prototyping; the Chrome dev tools are still the most friendly option
 * Testing in IE (still the primary target platform) and on mobile
   * How?
