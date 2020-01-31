@@ -14,4 +14,4 @@ Ce site wiki est une collection des remarques et les guides sur les sujets plus 
 
 An old screenshot of the InfoBase / Une ancienne capture d'écran de l'InfoBase
 
-[[client/src/png/IB_screenshot_2017.png]]
+[[images/IB_screenshot_2017.png]]
