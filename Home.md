@@ -12,6 +12,6 @@ Ce site wiki est une collection des remarques et les guides sur les sujets plus 
 
 ***
 
-An old screenshot of the InfoBase / Une ancienne capture d'écran de l'InfoBase
+An old (circa August 2017) screenshot of the InfoBase / Une ancienne capture d'écran de l'InfoBase (environ août 2017)
 
 [[images/IB_screenshot_2017.png]]
