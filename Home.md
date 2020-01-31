@@ -9,3 +9,9 @@ This wiki is a collection of notes and guides on more in-depth/niche subjects re
 Veuillez consulter le fichier README.md pour les renseignements de base (les conditions préalables, comment lancer le logiciel, les tests, etc.)
 
 Ce site wiki est une collection des remarques et les guides sur les sujets plus profonds ou spécialisés reliés au construction de l'InfoBase. Il est principalement destiné à un usage interne. Les pages importantes sont numérotées et sont de plus ou moins ordonné dans la façon qu'un nouveau membre de l'équipe devrait s'occuper.
+
+***
+
+An old screenshot of the InfoBase / Une ancienne capture d'écran de l'InfoBase
+
+[[client/src/png/IB_screenshot_2017.png]]
