@@ -6,7 +6,8 @@
   * One for a web server (running `npm run serve-loopback` in the background)
   * One for a local copy of the mongo database (running `npm run mongod`)
   * One running the backend (from `InfoBase/server` run `npm run populate_db` and then `npm run start` which will keep running the background)
-  * One for a build script (running on watch, but regularly checked for linter warnings and webpack errors)
+  * One for a webpack/etc build (`IB_base_watch`)
+  * One for a build script, e.g. `IB_q_both` (running on watch, but regularly checked for linter warnings and webpack errors)
   * One for active use with git, npm, grep, etc. 
     * **OR** just install tmux and run `sh scripts/dev_scripts/tmux_env.sh`, it starts everything up for you
 * Use Chrome for prototyping; the Chrome dev tools are still the most friendly option
