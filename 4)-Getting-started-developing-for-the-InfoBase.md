@@ -4,7 +4,7 @@
   * the most important hook is the pre-push hook. Non-public branch names start with a double underscore (__), and the pre-push hook prevents you from pushing them to the default `origin` remote by accident
 * Keep at least 5 terminal windows open (or one window tmux'ed in to five regions)
   * One for a web server (running `npm run serve-loopback` in the background)
-  * One for a local copy of the mongo database (running `mongod --config /usr/local/etc/mongod.conf` in the background)
+  * One for a local copy of the mongo database (running `npm run mongod`)
   * One running the backend (from `InfoBase/server` run `npm run populate_db` and then `npm run start` which will keep running the background)
   * One for a build script (running on watch, but regularly checked for linter warnings and webpack errors)
   * One for active use with git, npm, grep, etc. 
