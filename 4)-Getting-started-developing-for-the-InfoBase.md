@@ -11,6 +11,7 @@
   * One for active use with git, npm, grep, etc. 
     * **OR** just install tmux and run `sh scripts/dev_scripts/tmux_env.sh`, it starts everything up for you
 * Use Chrome for prototyping; the Chrome dev tools are still the most friendly option
+  * Disable cacheing: open a dev tools window, in the "Network" tab check the "Disable cache" option
 * Testing in IE (still the primary target platform) and on mobile
   * How?
     * switch your server from `npm run serve-loopback` to `npm run serve`
