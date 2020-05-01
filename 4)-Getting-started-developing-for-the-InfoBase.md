@@ -2,17 +2,16 @@
 
 * To activate our project git hooks, run `sh dev_scripts/init_hooks.sh`. This is a one time thing in a fresh clone of the repo, the hooks will keep themselves up to date on merges and rebases after this
   * the most important hook is the pre-push hook. Non-public branch names start with a double underscore (__), and the pre-push hook prevents you from pushing them to the default `origin` remote by accident
-* Keep at least 5 terminal windows open (or one window tmux'ed in to five regions)
+* You'll need at least 5 terminal windows open (or one window tmux'ed in to five regions, recommended approach is to just run `npm run tmux_env` from the repo root, it does this all auto-magically)
   * One for a web server (running `npm run serve-loopback` in the background)
   * One for a local copy of the mongo database (running `npm run mongod`)
   * Two running the backend (from `InfoBase/server` run `npm run populate_db:watch` and `npm run start` which will keep running the background)
   * One for a webpack/etc build (`IB_base_watch`)
   * One for a build script, e.g. `IB_q_both` (running on watch, but regularly checked for linter warnings and webpack errors)
-  * One for active use with git, npm, grep, etc. 
-    * **OR** just install tmux and run `sh scripts/dev_scripts/tmux_env.sh`, it starts everything up for you
+  * One for active use with git, npm, grep, etc.
 * Use Chrome for prototyping; the Chrome dev tools are still the most friendly option
   * Disable cacheing: open a dev tools window, in the "Network" tab check the "Disable cache" option
-* Testing in IE (still the primary target platform) and on mobile
+* Testing in IE (still a significant target platform) and on mobile (sees limited use, but that's probably because we don't give it enough care in the first place)
   * How?
     * switch your server from `npm run serve-loopback` to `npm run serve`
     * get your Mac's IP address (Wifi on menu-bar -> Open network preferences -> should find address displayed in top half of screen)
