@@ -1,5 +1,0 @@
-- New crown corp CR finance panel using orgActivityEstimates (#195)
-- "program finder" by tag search (talk to kate)
-- Transfer payments map similar to the people map
-- Welcome mat refresh
-- Lapse panel
