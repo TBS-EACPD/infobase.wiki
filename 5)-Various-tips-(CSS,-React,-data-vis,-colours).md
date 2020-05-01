@@ -32,6 +32,8 @@ React's really useful, but I can't think of much in the way of useful things to 
 
 # Data visualization (D3, SVG, making it accessible, etc. ) tips 
 
+*The following's still applicable, but a bit out of date*. Data viz mostly means [nivo](https://nivo.rocks/) these days.
+
 In the InfoBase, data viz mostly means D3.js. D3's got everything and the kitchen sink, and it's long been the top dog when it comes to web based data visualizations. It's also a bit of a [learning nightmare](https://medium.com/dailyjs/the-trouble-with-d3-4a84f7de011f) ([what's the kitchen sink got to do with data viz anyway](https://medium.com/@Elijah_Meeks/d3-is-not-a-data-visualization-library-67ba549e8520)). Good news is that, for every article pointing out the difficulties with learning D3, there's thousands of articles and resources out there for actually learning it. Start with Google, read these tips later, and ask us any questions you have outside of all that!
 
 * SVG has a few drawbacks
