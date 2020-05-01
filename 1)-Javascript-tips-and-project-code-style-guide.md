@@ -1,8 +1,10 @@
 # The not-about-InfoBase InfoBase Developer guide
 
-The InfoBase has a lot of new coders, both familiar and unfamiliar with javascript. Naturally you'll be on stack overflow a lot, but this document can answer some of your questions in advance, and it also contains our accepted way of doing certain things. If you see weird code somewhere, the technique might be explained here. This document doubles as a somewhat complete record of our official code style guidelines. You don't have to be nervous about copying code from here because it's good style and the "right way" of doing things.
+The InfoBase has a lot of new coders, both familiar and unfamiliar with javascript. Naturally you'll be on stack overflow a lot, but this document can answer some of your questions in advance or at least point you towards things to learn. It also resents some of our common preferred patterns. If you see weird code somewhere, the technique might be explained here. This document doubles as a somewhat complete\* record of our official code style guidelines. You don't have to be nervous about copying code from here because it's good style and the "right way" of doing things.
 
-If you're reading through this and understand nothing, good! At least you know what you don't know now. Google anything that isn't clear.
+\* other aspects of our code style practices are baked in to our linting rules. Keep an eye out for linter warnings as you code! More in-the-weeds project best practices will naturally come up in the process of code reviews
+
+If you're reading through this and understand nothing, good! At least you know what you don't know now. Google anything that isn't clear (or ask someone, we're glad to help).
 
 ## Table of Contents
 - [The not-about-InfoBase InfoBase Developer guide](#the-not-about-infobase-infobase-developer-guide)
@@ -22,10 +24,10 @@ New to javascript? Here are some places to start learning from:
     * creating arbitrary unique IDs 
     * Checking the types (`_.isNumber`, `_.isUndefined`, etc. )
   * Make sure you understand `_.chain`, `_.map`, `_.filter` and `_.reduce`
-* and how DOM manipulation works (assuming you know basic html)
-  * [Mozilla docs (for reference, not for learning)](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)
-  * [css selectors and querySelector](https://www.kirupa.com/html5/finding_elements_dom_using_querySelector.htm)
-  * Note that direct DOM manipulation gets messy at scale. For a data driven approach (creating bar charts or tables over a data structure, for instance) we generally use a library called **d3**. For most everything else, we use **React**. Knowledge of the DOM is necessary, but you shouldn't be writing much DOM manipulation code and you don't need to know the whole DOM API by heart. 
+* DOM fundamentals (assuming you know basic HTML, if not start there)
+  * [Mozilla docs (best reference for this stuff)](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)
+  * [selectors and querySelector (also very relevant to CSS)](https://www.kirupa.com/html5/finding_elements_dom_using_querySelector.htm)
+  * Note that direct DOM manipulation gets messy at any sort of scale, and is **not** used in the InfoBase. Having some practice with these fundamentals will be very useful though. The InfoBase is thoroughly [React](https://reactjs.org/) powered, with the odd corner of [D3](https://d3js.org/). 
 
 
 ## Javascript coding conventions 
@@ -47,15 +49,13 @@ Our (un)official (and somewhat incomplete) rules for code style:
     * Note: sometimes I use 'named indices' to refer to stuff
       * ``` const [ name_ix, text_ix, year_ix] = d3.range(0,3); const name = line[name_ix]; ```
 * Iterating structures : Don't use that for loop! 
-  * the **only** case for for loops: iterating over hundreds of items (at least) *and* can exit early with `break`. Though `_.find` is usually good enough and more elegant. 
-  * `_.each(structure, func(val,key_or_index) )` and `arr.forEach(func(val,index))` are better than for loops, but it's better not to use them unless there are *side-effects* 
+  * the **only** case for for loops: iterating over hundreds of items (at least) *when* you can optimize by exiting early with a `break`. Even then, a lodash method like `_.find` that already exists early is usually good enough and more elegant.
+  * `_.each(structure, func(val,key_or_index) )` and `arr.forEach(func(val,index))` are better than for loops, but it's better not to use them, since they can only do useful work through *side-effects*, which are to be avoided
   * Instead, if you're processing data into a new variable, better to use lodash helpers for functionally creating new data structures
-  * Standards vs lodash helpers
-    * lodash can deal with objects and has shortcuts for common operations like `_.find` and `_.groupBy `
 * Identifier names
-  * html ID's and classes:  `lower-case-separated-by-dashes`
+  * HTML ID or class: `lower-case-separated-by-dashes`. When styling DOM for a cohesive element, use [BEM](http://getbem.com/) naming conventions
   * Javascript classes in `PascalCase` (camelCase + capital first letter)
-  * Object oriented style code (class methods and properties) can be `camelCase`. Functional style code can be `snake_case`
+  * Object oriented style code (class methods and properties) can be `camelCase`. Functional style code can be `snake_case`. If unsure, stick to `snake_case`, we don't have much object oriented code and are considering dropping the naming convention distinction since it's hard to enforce
   * When ambiguous, don't be afraid to make the type a part of the name
     * e.g. `dept_id` is better than `dept` for a department key
   * Don't use vague identifiers like `data`, `data_temp`.  
@@ -69,11 +69,11 @@ Our (un)official (and somewhat incomplete) rules for code style:
 * modules.exports and exports should only show up once per file, at the bottom. 
 * modules that are require()'d should all be at the top
 * `const` vs `let` vs `var` 
-  * in our code, var indicates that it is old code, could be a constant or not. 
+  * in our code, `var` indicates that it is old code, could be a constant or not. 
   * let indicates that it is a variable that may change values, 
-    * **Do not go change old `var`s to `let` in an effort to 'modernize code'. ** This screws with the convention that `let` indicates a changing value
-  * const indicates that the value will not change
-    * If it's array or object, the reference is constant, but its *contents* may still change.
+    * **Do not go change old `var`s to `let` in an effort to 'modernize code'. ** This screws with the convention that `let` indicates a changing value. `let`s/any value mutation is an anti-pattern in the InfoBase regardless, prefer using `const`s and saving modified values in to new variables rather than mutating their original variable
+  * `const` indicates that the value will not change
+    * If it's array or object, the reference is constant, but its *contents* may still change. We'd prefer that they don't still, but mutating an existing object does have its uses
 * Vertical formatting
   * most programmers put the high-level (callers) above callees. Due to the nature of javascript, we do the opposite. Sometimes code is run immediately and needs its callees to be defined. For that reason, our vertical formatting is like this:
     * imports
@@ -128,10 +128,16 @@ Our (un)official (and somewhat incomplete) rules for code style:
         6. `NaN` 
       * `!!a` can be used to coerce `a` to `true` or `false` (pretty much useless)
       * `!a` is basically shorthand for `!(!!a)` it will coerce `a` into a boolean type and reverse it.
-      * If you have to use an if statement just to set a new variable, consider making it a constant and using a ternary expression
-        * ugly workaround: ``` let u; if( e ){  u=5; } else { u=10;}```  
-        * idiomatic JS: ```const u = e ? 5 : 10;```
-      * Since checking properties on an undefined object raises an error, you can use short-circuiting to avoid errors. 
+      * A common anti-pattern is to declare an uninitialized `let` followed by a set of `if` statements to conditionally set a value for the `let`. E.g. ` let u; if( e ){  u=5; } else { u=10;}` two alternatives:
+        * when the cases are limited/simple, use a *ternary*: `const u = e ? 5 : 10;`
+        * when things are more complicated, consider an *immediately invoked function*: ```const u = ( () => {
+  if (e){
+    return 5;
+  } else {
+    return 10;
+  }
+})();```
+      * Since checking properties on an undefined object raises an error, you can use *short-circuiting* to avoid errors. 
         * ```if(e[prop] ){ }``` will bug if e is null/undefined
         * ugly: ```if(e) { if(e[prop]) { ...code here } } }```
         * idiomatic: ```if(e && e[prop] ){ ...code here }```
