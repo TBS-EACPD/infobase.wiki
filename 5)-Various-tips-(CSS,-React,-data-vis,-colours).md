@@ -6,7 +6,7 @@ Most CSS in the InfoBase is written in [Sass](https://sass-lang.com/) (files end
   * [learn layout](http://learnlayout.com/)
   * We use a lot of [Bootstrap 3](https://getbootstrap.com/docs/3.3/css/) (updating to 4 is a TODO)
 * What are floats?
-  *  If a container only has float children, its height will be zero. You need to clear it, usually by adding a dummy `<div style="clear:both;"></div>` as the container's last child.
+  *  If a container only has float children, its height will be zero. You need to clear it, usually by adding a dummy `<div style={{clear: "both"}}></div>` as the container's last child.
   *  note: Bootstrap grid (the `col-<screen-size>-<#cols>`) uses floats. Keep the clearing in mind.
 * What is flex box? 
   * Flexbox is used to create uni-dimensional layouts. 
