@@ -13,7 +13,6 @@ Never heard of git? Want a light refresher? [Here's a random article I googled u
       - [Branch scope](#branch-scope)
   - [GitHub](#github)
     - [Tips for using GitHub](#tips-for-using-github)
-  - [Other tips](#other-tips)
 
 # Basic contribution workflow
 
