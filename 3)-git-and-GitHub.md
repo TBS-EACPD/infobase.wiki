@@ -1,18 +1,39 @@
 Never heard of git? Want a light refresher? [Here's a random article I googled up just now](https://medium.freecodecamp.org/what-is-git-and-how-to-use-it-c341b049ae61). Hopefully though, someone from the team has given you one or two git crash-courses by now.
 
+## Table of Contents
+  - [Basic contribution workflow](#basic-contribution-workflow)
+  - [Using git on the command line](#using-git-on-the-command-line)
+    - [Terminology](#terminology)
+    - [The staging area](#the-staging-area)
+    - [Committing](#committing)
+    - [Branches](#branches)
+    - [Pushing and pulling](#pushing-and-pulling)
+    - [Other tips](#other-tips)
+      - [Branch naming](#branch-naming)
+      - [Branch scope](#branch-scope)
+  - [GitHub](#github)
+    - [Tips for using GitHub](#tips-for-using-github)
+  - [Other tips](#other-tips)
+
+# Basic contribution workflow
+
+The basic workflow for making contributions to the repo. If you aren't familiar with all terms here, you skip ahead and read the rest of this wiki article first. It should fill everything in.
+
+1. Make a new branch (`git checkout -b mycoolnewfeature`)
+1. Write some sweet code
+1. Commit your changes. Try to keep commits focused, doing one thing per commit. Write a meaningful commit message (`git commit -m "Did coolnewfeature stuff"`)
+1. Push to GitHub (`git push origin mycoolnewfeature`)
+1. Make a pull request on GitHub. Do it early for fast feedback; it's also a good place to put your todo lists. As soon as you pushed, your code got queued up to run on our CI tasks; look at the bottom of your PR for CI status, to see if you're passing all tests. If everything's green, you can visit/share a dev link for your branch at `dev.ea-ad.ca/mycoolnewfeature/index-eng.html`
+1. When done, or at any point when you want comprehensive feedback, set the label `Awaiting review` on the PR and message the other devs. Someone will give code review, either approving for merge or requesting changes (they'll remove the label after that)
+1. If you're making a frontend change, consider sharing your dev link to the broader team for further design feedback
+1. Once finalized, passing in CI, and approved, you can go ahead and merge it into master! Click the big green button on GitHub (make sure the button's in rebase mode, we don't actually merge 'round here).
+1. Delete the branch on GitHub. There will be an option to do this after you merge it.
+
+
 # Using git on the command line
 This is a **review** of some core concepts of git and of some of the most frequently used git commands. Supplement this with plenty of your own googling! There are also some tips and a couple best-practices in here. It's a bit scatter shot since it's had multiple authors contribute to it years apart, so feel free to ask questions/for clarification from whoever's around!
 
 When you see something between angle brackets in a code example, do not type the angle brackets, they're just placeholders for your own arguments.
-
-## Table of Contents
-  - [Terminology](#terminology)
-  - [The staging area](#the-staging-area)
-  - [Committing](#committing)
-  - [Branches](#branches)
-  - [Pushing and pulling](#pushing-and-pulling)
-  - [GitHub](#github)
-  - [Other tips](#other-tips)
 
 ## Terminology
 
@@ -62,10 +83,6 @@ To create a new branch, run `git branch -b <branch-name>`, and then switch to it
 
 make sure that the remote branch and the local branch are of the same name, and that your local branch is strictly ahead of the remote branch. Unlike `git pull`, `git push` will not attempt to merge if your local branch is behind the remote version in some way.
 
-## GitHub
-
-GitHub (the for-profit service) isn't git (the free and open source project). GitHub is just a place where your remote git repositories can live. GitHub also offers team management tools, permissions settings, issues, pull requests, wikis, and a pretty good search feature (most everything else is just a web interface for git command line tools). A endless number of other services (e.g. CircleCI) offer integrations with GitHub as well. GitHub isn't the only player in the game (see BitBucket, GitLab, etc.), and git can always be used with on-site or self-hosted remote repositories (or with no remote at all, git is still useful for solo-projects that don't leave your machine)!
-
 ## Other tips 
 The best way to learn more about git is Google. Stack Overflow is full of answers to specific git questions, but be cautious because some "secret git tricks", when you don't really understand them, can cause troubles in a shared repo.
 
@@ -95,37 +112,6 @@ The best way to learn more about git is Google. Stack Overflow is full of answer
 * be careful if you ever amend/collapse or delete commits that are already pushed to the remote repo. It will necessitate a --force push and may cause jam-ups with anyone else working from the same branch
 * if you want a copy of an old file from another commit, you can use `git show <commit>:<file> > <new_temp_file>`  (the > is input redirection). Here `<commit>` is the first 6 characters of a commit's hash. To compare to the last commit, use HEAD as a shortcut to the hash. 
 
-# Tips for using github
-
-We use github to host our repositories. You're here right now!
-
-You can authenticate more seamlessly using an SSH key or a GitHub [Personal Access Token](https://github.com/settings/tokens)
-
-Pull requests on github allow us to organize contributions and protect our master branch.
-
-**Rule one of InfoBase, don't make commits on the master branch.** <sub>Unless you need to. For reasons.</sub> 
-
-If you're not sure, it's always better to make a separate branch and a pull request. Even for small changes, pull requests allow us to keep a record of what was done and for people to discuss it.
-
-## Basic contribution workflow
-
-The basic workflow for making contributions:
-
-1. Make a new branch (`git checkout -b mycoolnewfeature`)
-1. Write some sweet code
-1. Commit your changes, and push to github (`git push origin mycoolnewfeature`)
-4. (this can happen now or later, but I like to do it early for early feedback and todo lists) Make a pull request on github
-3. Make a dev link to share with people (including yourself on windows)
-4. Test your awesome new feature on different departments, crown corps, dead programs, etc. There are a few suggestions on the `#graph` route.
-5. Test that it works
-   1. On IE
-   2. In French
-   3. Using tab navigation
-6. Get feedback from the other devs, and the rest of the team
-7. Once your ready to merge your branch, request a code review from one of the other devs. We'll look at your code and suggest changes
-1. When the PR gets approved, you can go ahead and merge it into master! Click the big green button on github.
-1. Delete the branch on github. (There will be an option to do this after you merge it).
-
 ### Branch naming
 
 Pick names that are short and descriptive. "budget_est_sunburst" instead of "new_graph_2" or "kate_new_graph". Pick something that's easy to type, you'll be doing it a lot. Keep it URL safe, as CI will create a dev link containing the branch name in its path.
@@ -137,3 +123,19 @@ If you're working on a branch that shouldn't be public for one reason or another
 ### Branch scope
 
 Generally, branches should be a single feature. If you think it might be possible that we will want to merge only part of a branch, but not the rest, that might be a good indication that it should be a separate branch. If it starts to involve large numbers of different files, either it should be multiple branches you're doing some kind of code refactor. In that case, for your own sanity it would be wise to finish and merge that branch as quickly as possible, so it doesn't get out of date and difficult to merge.
+
+# GitHub
+
+GitHub (the for-profit service) isn't git (the free and open source project). GitHub is just a place where your remote git repositories can live. GitHub also offers team management tools, permissions settings, issues, pull requests, wikis, and a pretty good search feature (most everything else is just a web interface for git command line tools). A endless number of other services (e.g. CircleCI) offer integrations with GitHub as well. GitHub isn't the only player in the game (see BitBucket, GitLab, etc.), and git can always be used with on-site or self-hosted remote repositories (or with no remote at all, git is still useful for solo-projects that don't leave your machine)!
+
+## Tips for using GitHub
+
+We use GitHub to host our repositories. You're here right now!
+
+You can authenticate more seamlessly using an SSH key or a GitHub [Personal Access Token](https://github.com/settings/tokens)
+
+Pull requests on GitHub allow us to organize contributions and protect our master branch.
+
+**Rule one of InfoBase, don't make commits on the master branch.** <sub>Unless you need to. For reasons.</sub> 
+
+If you're not sure, it's always better to make a separate branch and a pull request. Even for small changes, pull requests allow us to keep a record of what was done and for people to discuss it.
