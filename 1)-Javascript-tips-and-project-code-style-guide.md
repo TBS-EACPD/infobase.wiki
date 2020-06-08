@@ -61,13 +61,6 @@ Our (un)official (and somewhat incomplete) rules for code style:
   * Don't use vague identifiers like `data`, `data_temp`.  
   * **Don't be afraid to make long variable names, the minification proccess will make sure it doesn't matter** 
   * If you need to define a constant value for use throughout the a file, put its name in capitals, e.g. `const TOP_ITEMS = 20;` Note that this is a newer convention and there's probably tons of examples that don't conform to it. Feel free to change them.
-* Indentation
-  *  always use 2 spaces to indent, you can configure your text editor to insert 2 spaces for a tab
-  *  when using if/else, **always** wrap blocks in curly brackets, even if it's one line. 
-  *  Long line? If it's an try expression, wrap it in parentheses and add one level of indentation 
-* Always use semi-colons, it helps the reader know when a statement is done, because JS has a lot of multi-line chaining.
-* modules.exports and exports should only show up once per file, at the bottom. 
-* modules that are require()'d should all be at the top
 * `const` vs `let` vs `var` 
   * in our code, `var` indicates that it is old code, could be a constant or not. 
   * let indicates that it is a variable that may change values, 
@@ -79,7 +72,7 @@ Our (un)official (and somewhat incomplete) rules for code style:
     * imports
     * callees (usually functions private to the module)
     * callers
-    * exports as an object 
+    * exports (as a single export object, direct exports throughout in the file are acceptable, but do) 
 * Globals
   * app globals can be assigned by adding a new property to `window`. We don't do this in general, preferring modular code. If you really think there is a valid reason to set a global, it should be set in src/app_bootstrap/inject_app_globals.js. All globals should also be listed in .eslintrc.json
   * These globals should not have data dependencies or be used to store data. Ideally, globals should all be immutable; modules should never communicate in any way (including side effects) by way of these globals
@@ -91,27 +84,7 @@ Our (un)official (and somewhat incomplete) rules for code style:
 * [This is a useful guide from mozilla](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Keyboard-navigable_JavaScript_widgets) on developing accessible Javascript widgets.
 * ES5 'getters'
   * If you see something along the lines of `get prop_name(){ ... }` as an object's property, javascript will call that function every time you try to access obj.prop_name and return that function's result. This is mostly for brevity, or for hacky ways to emulate an old property based API with a function call based API. When should you use these? When it means you can cut down the memory used by an object by using a getter instead of a property.
-* **Promises**
-  * Both Deferred's and ES6 promises chain the same way. 
-  * Scenario: I want to wait for parallel tasks
-  ``` 
-  $.when.apply(null, array_of_promises_that_are_already_started)
-  ```
-* Chaining Scenario: I want to execute a series of tasks that return promises, starting one only after its predecesor is resolved
-  ```
-  tasks.reduce( (chain, cur_task) => {
-  	return chain.then(()=>{ 
-  		return cur_task.start() 
-  	})
-  },
-  $.Deferred.resolve() //A dummy promise that gets resolved immediately
-  )
-  //similar to this hard-coded pyramid thing
-  tasks[0].start().then( ()=> {
-  	return tasks[1].start().then( ()=> {
-  		return tasks[2].start().then( () => { ... }) )
-  	}
-  ```
+* **Promises** and **async/await**. Go learn about both
 * Common mistakes
   * Don't use `==`, always use `===`
   * You can't check properties on an undefined valued object 
