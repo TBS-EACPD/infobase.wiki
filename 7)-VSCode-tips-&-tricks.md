@@ -8,6 +8,8 @@ What's happening?
 
 
 # Useful Extensions
+- ESLint (Mandatory)
+- Prettier (Mandatory)
 - GitLens
 
 # Shortcuts
