@@ -1,5 +1,5 @@
 # Searching
-[[images/IB_screenshot_2017.png]]
+[[images/vscode_search.png]]
 What's happening?
 `Planned`, case and whole word is matched.
 Of all the matched occurrences, it's replaced with `Spontaneous`
