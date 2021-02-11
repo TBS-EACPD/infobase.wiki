@@ -6,6 +6,7 @@ InfoBase development information:
 4. **Getting started developing for the InfoBase** - Some more setup and production deployment instructions
 5. **Various tips (CSS, React, data vis, colours)** - As listed
 6. **Accessibility** - Accessible design tips
+7. **VSCode tips & tricks**
 
 Meta stuff:
 
