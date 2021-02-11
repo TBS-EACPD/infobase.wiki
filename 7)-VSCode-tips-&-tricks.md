@@ -1,12 +1,10 @@
 # Searching
 [[images/vscode_search.png]]
+
 What's happening?
-
-`Planned`, case and whole word is matched.
-
-Of all the matched occurrences, it's replaced with `Spontaneous`
-
-`files to include`: regex to match filename. In this case, any filename with `.yaml` extension is matched.
+- `Planned`, case and whole word is matched.
+- Of all the matched occurrences, it's replaced with `Spontaneous`
+- `files to include`: regex to match filename. In this case, any filename with `.yaml` extension is matched.
 
 
 # Useful Extensions
