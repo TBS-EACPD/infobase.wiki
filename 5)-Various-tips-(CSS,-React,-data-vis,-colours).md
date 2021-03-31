@@ -4,10 +4,9 @@ Most CSS in the InfoBase is written in [Sass](https://sass-lang.com/) (files end
 
 * Where to start? 
   * [learn layout](http://learnlayout.com/)
-  * We use a lot of [Bootstrap 3](https://getbootstrap.com/docs/3.3/css/) (updating to 4 is a TODO)
+  * We use a lot of [Bootstrap 4](https://getbootstrap.com/docs/4.0/getting-started/introduction/)
 * What are floats?
-  *  If a container only has float children, its height will be zero. You need to clear it, usually by adding a dummy `<div style={{clear: "both"}}></div>` as the container's last child.
-  *  note: Bootstrap grid (the `col-<screen-size>-<#cols>`) uses floats. Keep the clearing in mind.
+  *  If a container only has float children, its height will be zero. You need to clear it, usually by adding a dummy `<div style={{clear: "both"}}></div>` as the container's last child..
 * What is flex box? 
   * Flexbox is used to create uni-dimensional layouts. 
   * Uni-dimensional in the sense that it is not a grid. It makes it easy to render a collection of elements in rows, columns, reverse order, tons of spacing options, but it doesn't get the job done  when you want to align *both* cols *and* rows. It might *help*, e.g. bootstrap 4 uses flex-box instead of floats for its column layout. 
