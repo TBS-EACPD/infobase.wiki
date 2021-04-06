@@ -102,18 +102,24 @@ Our (un)official (and somewhat incomplete) rules for code style:
         6. `NaN` 
       * `!!a` can be used to coerce `a` to `true` or `false` (pretty much useless)
       * `!a` is basically shorthand for `!(!!a)` it will coerce `a` into a boolean type and reverse it.
-      * A common anti-pattern is to declare an uninitialized `let` followed by a set of `if` statements to conditionally set a value for the `let`. E.g. ` let u; if( e ){  u=5; } else { u=10;}` two alternatives:
-        * when the cases are limited/simple, use a *ternary*: `const u = e ? 5 : 10;`
-        * when things are more complicated, consider an *immediately invoked function*: ```const u = ( () => {
+  * A common anti-pattern is to declare an uninitialized `let` followed by a set of `if` statements to conditionally set a value for the `let`. E.g. ` let u; if( e ){  u=5; } else { u=10;}` two alternatives:
+      * when the cases are limited/simple, use a *ternary*: `const u = e ? 5 : 10;`
+      * when things are more complicated, consider an *immediately invoked function*: ```const u = ( () => {
   if (e){
     return 5;
   } else {
     return 10;
   }
 })();```
-      * Since checking properties on an undefined object raises an error, you can use *short-circuiting* to avoid errors. 
-        * ```if(e[prop] ){ }``` will bug if e is null/undefined
-        * ugly: ```if(e) { if(e[prop]) { ...code here } } }```
-        * idiomatic: ```if(e && e[prop] ){ ...code here }```
-        * in `(a() && b())` , b only gets called if a succeeds
-        * conversely, in `a() || b()`,  `b` only gets called if `a()` is falsey
+  * Since checking properties on an undefined object raises an error, you can use *short-circuiting* to avoid errors. 
+      * ```if(e[prop] ){ }``` will bug if e is null/undefined
+      * ugly: ```if(e) { if(e[prop]) { ...code here } } }```
+      * idiomatic: ```if(e && e[prop] ){ ...code here }```
+      * in `(a() && b())` , b only gets called if a succeeds
+      * conversely, in `a() || b()`,  `b` only gets called if `a()` is falsey
+  * If you need to check for `null` or `undefined` to provide a default, use the nullish coalescing operator `??`
+      * `const a = undefined`
+      * Not preferred: `a ? a : "default"` (check if a is truthy, if so, return a)
+      * Preferred: `a ?? "default"`
+      * Note: this is a new syntax provided in ES2020, and the code base only recently gained support for ES2020. Feel free to update the codebase where applicable if appropriate 
+      * Documentation: [Mozilla](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_operator)
