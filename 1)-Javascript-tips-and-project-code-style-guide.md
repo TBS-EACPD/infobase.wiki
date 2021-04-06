@@ -74,9 +74,10 @@ Our (un)official (and somewhat incomplete) rules for code style:
     * callers
     * exports (as a single export object, direct exports throughout in the file are acceptable, but do) 
 * Globals
-  * app globals can be assigned by adding a new property to `window`. We don't do this in general, preferring modular code. If you really think there is a valid reason to set a global, it should be set in src/app_bootstrap/inject_app_globals.js. All globals should also be listed in .eslintrc.json
-  * These globals should not have data dependencies or be used to store data. Ideally, globals should all be immutable; modules should never communicate in any way (including side effects) by way of these globals
-  * One semi-exception are dev helper globals. We often want to make useful objects available from `window` for easy access in the dev tools (even on the live InfoBase). In this case, you can add them as properties of `window._DEV_HELPERS` (an, initially empty, global object set in inject_app_globals), **but** app code must never access these objects through the _DEV_HELPERS global
+  * Currently, all app globals are set as a constant value which is injected by `WebPack`. We don't do this in general, preferring modular code.
+  * If you really think there is a valid reason to set a global, it must be injected from `build_code/webpack_common.js` inside the `DefinePlugin` function. From there, a runtime constant must be created and exported from `src/core/inject_build_constants.js`
+  * In order to access the globals, you can import the constants from `src/core/inject_build_constants.js` like so: `import { const_name } from "src/core/injected_build_constants.js"`
+  * Since these globals are injected during runtime, they are all immutable, not being able to be store new data
 
 
 ## Other Javascript tips and recipes
