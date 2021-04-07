@@ -15,6 +15,7 @@
 * Testing in IE (still a significant target platform) and on mobile (sees limited use, but that's probably because we don't give it enough care in the first place)
   * How?
     * switch your server from `npm run serve-loopback` to `npm run serve`
+    * switch your build script from `IB_q_both` to `IB_dev`
     * get your Mac's IP address (Wifi on menu-bar -> Open network preferences -> should find address displayed in top half of screen)
     * connect your windows laptop/mobile device to the same network as your Mac
     * visit `http://<Mac's IP>:8080/build/InfoBase/index-eng.html#start` from your target device
