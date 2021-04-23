@@ -1,1 +1,1 @@
-Project documentation can be found inside the repo in `/docs/` and each sub-repo's `readme.md`.
+Project documentation can be found inside the repo in `/docs/` and in each sub-repo's `readme.md`.
