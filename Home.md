@@ -1,1 +1,1 @@
-All document has been moved to `docs` folder of the project! Please go there instead
+Project documentation can be found inside the repo in `/docs/` and each sub-repo's `readme.md`.
